@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Nightway night coaches</title>
+<meta name="description" content="Overnight coaches between India's cities. Step inside, walk the aisle and sit in your seat before you book it.">
+<meta name="theme-color" content="#121417">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="preload" href="/fonts/figtree-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+html,body{margin:0;height:100%;background:#121417;overflow:hidden}
+#stage{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;outline:none}
+#intro{position:fixed;inset:0;z-index:50;display:grid;place-items:center;color:#f5f6f7;--m:clamp(42px,7vmin,60px);font:500 13px/1.5 Figtree,system-ui,sans-serif}
+#intro .curtain{position:absolute;inset:0;background:#121417;will-change:opacity}
+#intro .stack{position:relative;display:grid;gap:calc(var(--m)*.72);animation:show .6s ease both}
+#intro .mark{display:flex;align-items:center;gap:calc(var(--m)*.364);will-change:transform}
+#intro svg{display:block;width:auto;overflow:visible}
+#intro .r{height:var(--m);fill:#ff6b2c}
+#intro .r path{animation:near .9s cubic-bezier(.2,.8,.2,1) both}
+#intro .r path+path{animation-name:far}
+#intro .word{height:calc(var(--m)*.7045);fill:currentColor}
+#intro .load{display:grid;grid-template-columns:1fr auto;gap:10px 0;color:#a4acb6;font-variant-numeric:tabular-nums}
+#intro .line{grid-column:1/-1;height:2px;border-radius:2px;background:rgba(255,255,255,.14);overflow:hidden}
+#intro .line i{display:block;height:100%;border-radius:2px;background:#f5f6f7;transform:scaleX(0);transform-origin:0 50%;transition:transform .5s cubic-bezier(.3,.6,.3,1)}
+#intro .say{position:absolute;left:24px;right:24px;top:calc(50% + var(--m)*1.2);margin:0;text-align:center;font-size:15px;color:#a4acb6}
+#intro.failed .load{visibility:hidden}
+@keyframes show{from{opacity:0}}
+@keyframes near{from{transform:translate(-4px,7.2px)}}
+@keyframes far{from{transform:translate(4px,-7.2px)}}
+@media (prefers-reduced-motion:reduce){#intro .stack,#intro .r path{animation:none}}
+</style>
+</head>
+<body>
+<canvas id="stage" aria-label="Three-dimensional view of the coach"></canvas>
+<div id="root"></div>
+<div id="intro" role="progressbar" aria-label="Loading Nightway" aria-valuemin="0" aria-valuemax="100">
+<div class="curtain"></div>
+<div class="stack">
+<div class="mark"><svg class="r" viewBox="0 0 48 48" aria-hidden="true"><path d="M7.53 41.46A24 24 0 0 1 33.56 1.99Z"/><path d="M37.60 4.23A24 24 0 0 1 17.92 47.22Z"/></svg><svg class="word" viewBox="0 0 479.6 80" aria-hidden="true"><path d="M0 80V0H14.7L55.9 56.1V0H70.1V80H55.9L14.2 23V80Z"/><path d="M83.8 80V22.9H97.5V80ZM90.7 12.7Q87.5 12.7 85.1 10.3Q82.7 7.9 82.7 4.7Q82.7 1.4 85.1 -1Q87.5 -3.3 90.7 -3.3Q94.1 -3.3 96.4 -1Q98.7 1.4 98.7 4.7Q98.7 7.9 96.4 10.3Q94.1 12.7 90.7 12.7Z"/><path d="M133.9 104.3Q127.7 104.3 122.8 103.4Q117.9 102.4 114.6 101Q111.2 99.5 109.3 98.2L114.5 87.2Q116.1 88 118.7 89.2Q121.4 90.4 125 91.3Q128.7 92.2 133.4 92.2Q138.2 92.2 141.9 90.3Q145.6 88.5 147.7 84.5Q149.8 80.6 149.8 74.4V68.7Q147 73.4 142.3 76Q137.6 78.6 131.7 78.6Q123.8 78.6 118 75.2Q112.2 71.8 109 65.4Q105.8 59.1 105.8 50.7Q105.8 41.8 109 35.3Q112.2 28.8 118 25.1Q123.8 21.5 131.7 21.5Q137.6 21.5 142.3 24.2Q147 27 149.8 32V22.9H163.5V73.9Q163.5 83.7 159.9 90.5Q156.2 97.4 149.5 100.9Q142.9 104.3 133.9 104.3ZM135.4 67.1Q139.7 67.1 142.7 64.9Q145.8 62.7 147.6 59Q149.4 55.2 149.4 50.4Q149.4 45.4 147.6 41.7Q145.8 37.9 142.7 35.8Q139.5 33.7 135.3 33.7Q131 33.7 127.7 35.8Q124.3 37.9 122.5 41.7Q120.6 45.4 120.6 50.4Q120.6 55.2 122.5 59Q124.3 62.7 127.7 64.9Q131.1 67.1 135.4 67.1Z"/><path d="M174.2 80V0H187.9V30.5Q190.7 26.1 195 23.8Q199.3 21.5 204.7 21.5Q211.5 21.5 216.3 24.2Q221.1 27 223.7 32.7Q226.3 38.5 226.3 47.8V80H212.6V50.7Q212.6 44.3 211.1 40.8Q209.6 37.3 207 35.8Q204.3 34.4 200.8 34.3Q194.6 34.2 191.3 38.3Q187.9 42.4 187.9 50.2V80Z"/><path d="M258.7 81.4Q249.5 81.4 244.7 76.8Q239.9 72.2 239.9 63.7V34.5H230.5V22.9H239.9V5H253.6V22.9H268.6V34.5H253.6V60.9Q253.6 64.8 255.4 66.7Q257.1 68.7 260.6 68.7Q261.7 68.7 263 68.2Q264.3 67.8 266.1 66.6L271 77Q268.1 79.1 265 80.2Q261.8 81.4 258.7 81.4Z"/><path d="M291.4 80 272 22.9H285.9L298.5 61.5L311.2 22.9H324.7L337.1 60.9L349.9 22.9H363.8L344.3 80H330.7L317.9 40L305 80Z"/><path d="M385.3 81.4Q375.1 81.4 369.4 76.8Q363.8 72.2 363.8 63.9Q363.8 54.9 369.8 50.2Q375.8 45.6 386.7 45.6H400.8Q400 39.7 397.3 36.6Q394.6 33.5 389.4 33.5Q385.5 33.5 382.4 35.1Q379.3 36.8 377.3 40.3L365.1 36Q367 32.3 370 29Q373 25.6 377.8 23.5Q382.6 21.5 389.4 21.5Q397.8 21.5 403.5 24.7Q409.1 28 411.9 34.1Q414.6 40.1 414.6 48.6L414.3 80H401.6L401.3 73.1Q399 77.1 395 79.3Q391 81.4 385.3 81.4ZM387.3 69.8Q391.3 69.8 394.4 68.1Q397.5 66.3 399.3 63.3Q401 60.2 401 56.7V56H391.2Q383.7 56 380.7 57.9Q377.7 59.9 377.7 63.5Q377.7 66.5 380.2 68.2Q382.7 69.8 387.3 69.8Z"/><path d="M432.5 104.2Q429.7 104.2 426.2 103.1Q422.7 102.1 419.7 100.5L424.7 89.3Q426.9 90.4 428.6 91Q430.3 91.5 431.6 91.5Q434.1 91.5 436 90.2Q437.9 88.8 439 86.2L441.8 79.4L416.4 22.9H431.3L448.2 63.9L464.6 22.9H479.6L453.3 85.6Q451 91.2 448.5 95.4Q445.9 99.7 442.2 101.9Q438.5 104.2 432.5 104.2Z"/></svg></div>
+<div class="load"><div class="line"><i></i></div><span>Loading</span><span class="pct">0%</span></div>
+</div>
+<p class="say"></p>
+</div>
+<script type="module" src="/src/main.jsx"></script>
+</body>
+</html>

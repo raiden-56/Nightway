@@ -1,0 +1,50 @@
+{
+  "brand": { "name": "Nightway" },
+  "coaches": [
+    {
+      "id": "dusk", "name": "Dusk", "sky": "sunset",
+      "kind": "A/C semi-sleeper", "layoutLabel": "2+1", "layoutNote": "Wide recliners, one deck",
+      "tagline": ["Leave with the light.", "Recline till it returns."],
+      "blurb": "Thirty wide recliners with leg rests, all on one deck behind a panoramic windscreen.",
+      "amenities": ["Wi-Fi", "Charging", "Blanket", "Water", "Reading light", "Leg rest"],
+      "rating": 4.5, "reviews": 2184, "departs": "18:45", "speed": 55, "base": 949, "unit": "per seat", "plate": "MH 12 NW 1845",
+      "dims": { "L": 12.4, "W": 2.55, "H": 3.72, "floor": 1.22, "ceil": 3.34, "axles": [2.75, 9.05], "wheelR": 0.51, "aisle": 0.265, "door": [0.86, 1.80], "eye": 1.62 },
+      "decks": [{ "id": "main", "label": "Recliners", "type": "recliner", "rows": 10, "start": 2.95, "pitch": 0.93, "z": [0.88, -0.35, -0.88], "cols": ["A", "B", "C"], "window": ["A", "C"], "clip": 2.62 }]
+    },
+    {
+      "id": "midnight", "name": "Midnight", "sky": "night",
+      "kind": "A/C seater + sleeper", "layoutLabel": "2+1", "layoutNote": "Recliners below, berths above",
+      "tagline": ["Sit with the city.", "Sleep above the road."],
+      "blurb": "Recliners below, curtained berths above and a washroom at the back.",
+      "amenities": ["Wi-Fi", "Charging", "Blanket", "Washroom", "Water", "Reading light"],
+      "rating": 4.7, "reviews": 3406, "departs": "21:30", "speed": 56, "base": 1149, "unit": "per seat", "plate": "MH 12 NW 2130",
+      "dims": { "L": 14.2, "W": 2.58, "H": 4.0, "floor": 1.0, "ceil": 3.72, "axles": [2.75, 9.75, 11.12], "wheelR": 0.51, "aisle": 0.235, "door": [0.86, 1.80], "eye": 1.60 },
+      "decks": [
+        { "id": "lower", "label": "Recliners", "type": "recliner", "rows": 10, "start": 2.95, "pitch": 0.97, "z": [0.88, -0.35, -0.88], "cols": ["A", "B", "C"], "window": ["A", "C"], "clip": 2.16 },
+        { "id": "upper", "label": "Upper berths", "type": "berth", "rows": 5, "start": 3.40, "pitch": 1.94, "z": [0.83, -0.40, -0.91], "cols": ["A", "B", "C"], "window": ["A", "C"], "prefix": "U", "extra": 350, "clip": 3.42, "bed": 2.36 }
+      ]
+    },
+    {
+      "id": "dawn", "name": "Dawn", "sky": "dawn",
+      "kind": "Private suites", "layoutLabel": "1+1", "layoutNote": "Ten suites with sliding doors",
+      "tagline": ["Close the door.", "Open it at daybreak."],
+      "blurb": "Ten suites, each with a flat bed, a picture window and a door that slides shut.",
+      "amenities": ["Suite door", "Flat bed", "Dinner", "Washroom", "Wi-Fi", "Charging"],
+      "rating": 4.9, "reviews": 871, "departs": "22:15", "speed": 57, "base": 3249, "unit": "per suite", "plate": "MH 12 NW 2215",
+      "dims": { "L": 14.6, "W": 2.58, "H": 3.82, "floor": 1.22, "ceil": 3.46, "axles": [2.75, 10.1, 11.47], "wheelR": 0.51, "aisle": 0.0, "door": [0.86, 1.80], "eye": 1.64 },
+      "decks": [{ "id": "main", "label": "Suites", "type": "suite", "rows": 5, "start": 3.52, "pitch": 2.2, "z": [0.76, -0.76], "cols": ["A", "B"], "window": ["A", "B"], "clip": 2.72, "bed": 1.72 }]
+    }
+  ],
+  "routes": [
+    { "id": "pnq-goi", "from": "Pune", "fromCode": "PNQ", "to": "Goa", "toCode": "GOI", "km": 450, "factor": 1.0,
+      "board": [["Swargate", 0], ["Katraj Chowk", 20], ["Satara Bypass", 115]], "drop": [["Mapusa", -45], ["Panaji Kadamba", 0], ["Margao", 50]] },
+    { "id": "bom-pnq-hyd", "from": "Mumbai", "fromCode": "BOM", "to": "Hyderabad", "toCode": "HYD", "km": 710, "factor": 1.42,
+      "board": [["Borivali East", 0], ["Sion Circle", 45], ["Vashi Plaza", 75]], "drop": [["Miyapur", -40], ["Ameerpet", 0], ["LB Nagar", 35]] },
+    { "id": "blr-goi", "from": "Bengaluru", "fromCode": "BLR", "to": "Goa", "toCode": "GOI", "km": 560, "factor": 1.18,
+      "board": [["Majestic", 0], ["Yeshwanthpur", 25], ["Nelamangala Toll", 55]], "drop": [["Margao", -50], ["Panaji Kadamba", 0], ["Mapusa", 40]] },
+    { "id": "maa-blr", "from": "Chennai", "fromCode": "MAA", "to": "Bengaluru", "toCode": "BLR", "km": 345, "factor": 0.84,
+      "board": [["Koyambedu", 0], ["Poonamallee", 30], ["Sriperumbudur", 60]], "drop": [["Electronic City", -35], ["Silk Board", 0], ["Majestic", 30]] },
+    { "id": "maa-cok", "from": "Chennai", "fromCode": "MAA", "to": "Kochi", "toCode": "COK", "km": 690, "factor": 1.36,
+      "board": [["Koyambedu", 0], ["Guindy", 20], ["Tambaram", 45]], "drop": [["Aluva", -35], ["Edappally", -15], ["Vyttila Hub", 0]] }
+  ]
+}

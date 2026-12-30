@@ -1,0 +1,6 @@
+node_modules
+dist
+dist-pages
+data
+*.blend1
+.claude
